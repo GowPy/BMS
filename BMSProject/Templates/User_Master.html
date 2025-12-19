@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Master</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    {% include 'BMSHome.html' %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Css/Unique.css' %}">
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+       <script type="text/javascript" src="{% static 'Js/AjaxPost.js' %}"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="{% static 'Css/Jquery.css' %}">
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_1.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_2.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/MsgBox.css' %}">
+    <script type="text/javascript" src="{% static 'Js/MsgBox.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/Btns.css' %}">
+    <script type="text/javascript" src="{% static 'Js/UserMaster.js' %}"></script>
+
+   <!-- <link rel="stylesheet" href="{% static 'Css/Login.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/OldBoots.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/RegularStyle.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/Layout.css' %}">
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/BMSHome.js' %}"></script>-->
+</head>
+<style>
+.Mtop{
+ margin-top: 6%;
+ font-weight:bold;
+}
+</style>
+<body>
+<div class="Box">
+    <div class="clearfix"></div><br><br>
+    <div class="col-md-12">
+        <div class="col-md-8">
+             <div class="col-md-12">
+            <div class="col-md-4 Mtop" style="text-align:right">User Name</div>
+            <div class="col-md-8 Mtop" style="text-align:left"><input class="form-control" id="idUserName"></div>
+                 </div>
+            <div class="col-md-12">
+            <div class="col-md-4 Mtop" style="text-align:right">Password</div>
+            <div class="col-md-8 Mtop" style="text-align:left"><input class="form-control" id="idPassword"></div>
+                 </div>
+
+        </div>
+        <div class="col-md-4">
+            <div class="col-md-4" style=""><button class="btn" id="btnSave"><i class="fa fa-save"> Save</i></button></div>
+        <div class="col-md-4" style=""><button class="btn" id="btnExit"><i class="fa fa-close"> Exit</i></button></div>
+        <div class="col-md-4" style=""><button class="btn" id="btnDelete"><i class="fa fa-trash"> </i></button></div>
+        </div>
+    </div>
+
+
+
+    <div class="clearfix"></div><br><br><br><br><br><br><br><br><br>
+</div>
+</body>
+</html>

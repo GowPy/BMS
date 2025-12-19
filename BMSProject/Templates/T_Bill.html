@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>T-Bill</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!--Import jQuery before export.js-->
+   <!-- <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+
+
+    &lt;!&ndash;Data Table&ndash;&gt;
+    <script type="text/javascript"  src=" https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript"  src=" https://cdn.datatables.net/buttons/1.2.4/js/dataTables.buttons.min.js"></script>
+
+    &lt;!&ndash;Export table buttons&ndash;&gt;
+    <script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/pdfmake.min.js" ></script>
+    <script type="text/javascript"  src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.4/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.1/js/buttons.print.min.js"></script>
+
+&lt;!&ndash;Export table button CSS&ndash;&gt;
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.2.4/css/buttons.dataTables.min.css">-->
+
+    {% include 'BMSHome.html' %}
+    {% load static %}
+ <!--   <link rel="stylesheet" href="{% static 'Css/Font_Awesome.css' %}">-->
+    <link rel="stylesheet" href="{% static 'Css/Unique.css' %}">
+    <!--<link href="http://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css" rel="stylesheet">
+    <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
+    <script src="http://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>-->
+    <!--    -->
+    <link rel="stylesheet" href="{% static 'Css/Jquery.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/Btns.css' %}">
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AjaxPost.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_1.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_2.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/MsgBox.css' %}">
+    <script type="text/javascript" src="{% static 'Js/MsgBox.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/T_Bill.js' %}"></script>
+
+</head>
+<style>
+   .Box{
+    margin-left: 8%;
+    background-color: #cbefcb;
+    box-shadow: 1px 8px 10px black;
+    width: 83%;
+}
+    .form-control {
+    width: 161% !important;
+    margin-top: 28px;
+}
+.Mtop{
+ margin-top: 6%;
+ font-weight:bold;
+}
+
+.table-responsive{
+     margin-top: 50px;
+}
+thead{
+  background-color:skyblue;
+  text-align:center;
+  font-weigt:bold;
+}
+tbody{
+   background-color:#efeaea;
+   text-align:center;
+}
+.UniqueStyle{
+  font-size:large;
+  font-weight:700;
+  text-align:right;
+}
+th{
+     text-align: center;
+    }
+</style>
+<body>
+<div class="col-md-12 Box">
+    <div class="col-md-12"><h1 style="text-align:center;color:forestgreen;">Invoice</h1></div>
+        <div class="col-md-12">
+
+        </div>
+    <div>
+        <table id="cloneThisRow" style="display:none">
+          <tr id="MainRow_" class="CloneRow">
+                <td style="width:10% !important"><input type="text" id="Sl_No_" style="width: 100% !important;margin-top:0px;" class="form-control clsSLNo" disabled></td>
+                <td style="width:30% !important"><input type="text" id="Product_Name_" style="width: 101% !important;margin-top:0px;" class="form-control clsProd_Name"></td>
+                <td><input type="text" id="Product_Qty_" style="width: 101% !important;margin-top:0px;" class="form-control clsQty"></td>
+                <td><input type="text" id="Product_UOM_" style="width: 101% !important;margin-top:0px;" class="form-control clsUOM"></td>
+                <td><input type="text" id="Product_GST_" style="width: 101% !important;margin-top:0px;" class="form-control "></td>
+                <td><input type="text" id="ProductPrice_" style="width: 101% !important;margin-top:0px;" class="form-control clsRow"></td>
+                <td><button class="btn btnDelete" id="btnDelete_"><i class="fa fa-trash"> </i></button></td>
+          <!--      <td><img id="Edit_" src="background-image:url('{% static 'Img/Billing.jpg' %}');"></td>
+                <td><img id="Delete_" src="background-image:url('{% static 'Img/Edit.PNG' %}');"></td>-->
+            </tr>
+       </table>
+    </div>
+    <div class="col-md-12">
+        <table id="tableInv" class="table table-bordered no-footer dataTable  table-responsive" >
+            <thead>
+            <tr>
+                <th>SL_No</th>
+                <th>Product Name</th>
+                <th>Product Quantity</th>
+                <th>Product UOM</th>
+                <th>Product GST</th>
+                <th>Product Price</th>
+                <th>Delete</th>
+                <!--<th>Edit</th>
+                <th>Delete</th>-->
+            </tr>
+            </thead>
+            <tbody id="tbodyDr"></tbody>
+            <tfoot>
+             <tr>
+               <td></td>
+                 <td></td>
+                 <td></td>
+                 <td colspan="2" class="UniqueStyle">Total Price:</td>
+                 <td id="totalQuantity" class="UniqueStyle"></td>
+             </tr>
+           </tfoot>
+            </table>
+        <table style="border:none" class="clsHideRow">
+                <tbody>
+                    <tr>
+                        <td><a id="idDeletenewrow" style="cursor:pointer;">+ [Delete Row]</a></td>
+                    </tr>
+                </tbody>
+            </table>
+    </div>
+    <div class="col-md-12">
+        <div class="col-md-12">
+            <div class="col-md-10"></div>
+            <div class="col-md-1" style="text-align:left"><button class="btn" id="btnSave"><i class="fa fa-save"> Save</i></button></div>
+            <div class="col-md-1" style="text-align:right"><button class="btn" id="btnExit"><i class="fa fa-close"> Exit</i></button></div>
+        </div>
+    </div>
+    <div class="clearfix"></div><br><br><br><br><br><br>
+        </div>
+<!--    <div class="clearfix"></div><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>-->
+</body>
+</html>
