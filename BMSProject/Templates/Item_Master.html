@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    {% include 'BMSHome.html' %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Css/Unique.css' %}">
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+       <script type="text/javascript" src="{% static 'Js/AjaxPost.js' %}"></script>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="{% static 'Css/Jquery.css' %}">
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_1.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AutoComplete_2.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/MsgBox.css' %}">
+    <script type="text/javascript" src="{% static 'Js/MsgBox.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/Btns.css' %}">
+
+  <!--  <script type="text/javascript" src="{% static 'Js/BMSHome.js' %}"></script>-->
+    <script type="text/javascript" src="{% static 'Js/ItemMaster.js' %}"></script>
+   <!-- <link rel="stylesheet" href="{% static 'Css/Login.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/OldBoots.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/RegularStyle.css' %}">
+    <link rel="stylesheet" href="{% static 'Css/Layout.css' %}">
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/BMSHome.js' %}"></script>-->
+</head>
+<style>
+   .Box{
+    margin-left: 8%;
+    background-color: #cbefcb;
+    box-shadow: 1px 8px 10px black;
+    width: 83%;
+}
+    .form-control {
+    width: 161% !important;
+    margin-top: 28px;
+}
+.Mtop{
+ margin-top: 6%;
+ font-weight:bold;
+}
+
+.table-responsive{
+     margin-top: 50px;
+}
+thead{
+  background-color:skyblue;
+  text-align:center;
+  font-weigt:bold;
+}
+tbody{
+   background-color:#efeaea;
+   text-align:center;
+}
+th{
+     text-align: center;
+    }
+</style>
+<body>
+<div class="col-md-12 Box">
+    <div class="col-md-12"><h1 style="text-align:center;color:forestgreen;">Item Master</h1></div>
+        <div class="col-md-12 hide" id="idToken"></div>
+        <div class="col-md-12">
+            <div class="col-md-6">
+                <div class="col-md-12">
+                    <div class="col-md-4 Mtop"><span>Item Name</span></div>
+                    <div class="col-md-8"><input type="text" id="idItemName" class="form-control Block"></div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-4 Mtop">Item Quantity</div>
+                    <div class="col-md-8"><input type="text" id="idItemQty" class="form-control Block clsNumber"></div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-4 Mtop">Item UOM</div>
+                    <div class="col-md-8"><input type="text" id="idItemUOM" class="form-control Block"></div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-4 Mtop">Item Price</div>
+                    <div class="col-md-8"><input type="text" id="idItemPrice" class="form-control Block clsNumber"></div>
+                </div>
+                    <div class="col-md-12">
+                    <div class="col-md-4 Mtop">Item GST</div>
+                    <div class="col-md-8"><input type="text" id="idItemGST" class="form-control Block clsNumber"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-md-12" style="text-align:center;">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3" style=""><button class="btn" id="btnSave"><i class="fa fa-save"> Save</i></button></div>
+                    <div class="col-md-3" style=""><button class="btn" id="btnExit"><i class="fa fa-close"> Exit</i></button></div>
+                    <div class="col-md-3" style=""><button class="btn" id="btnDelete"><i class="fa fa-trash"> </i></button></div>
+                </div>
+                 <div class="col-md-12">
+                    <div class="col-md-12" style="margin-left: 256px;margin-top: 91px;">
+                        <button class="btn btnAdd" id="" style="background-color: #125e57ed;"><i class="fa fa-plus"> Add Item</i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+  <div>
+       <table id="cloneThisRow" style="display:none">
+          <tr id="MainRow_" class="CloneRow">
+              <td><input type="text" id="Item_Name_" style="width: 98% !important;margin-top:0px;" class="form-control"></td>
+              <td><button class="btn glass clsEdit" id="Edit_" style="width: 80% !important;
+    margin-left: -29px;
+    margin-top: -1px;background-color:#2a7c40;color:white !important;text-shadow:none !important;"><i class="fa fa-save"></i> save</button></td>
+                        <td><button class="btn glass" id="Cancel" style="width: 80% !important;
+    margin-left: -29px;
+    margin-top: -1px;background-color:red;color:white !important;text-shadow:none !important;"><i class="fa fa-close"></i> Close</button></td>
+            </tr>
+       </table>
+    </div>
+    <div class="col-md-12 clsItem" style="margin-left: 19%;">
+        <table class="table table-bordered no-footer dataTable table-responsive" style="width:57%;">
+            <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Edit</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="Tbody"> </tbody>
+        </table>
+    </div>
+
+    <div class="clearfix"></div><br><br><br><br><br><br>
+        </div>
+<!--    <div class="clearfix"></div><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>-->
+</body>
+</html>
