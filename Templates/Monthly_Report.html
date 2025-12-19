@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    {% include 'BMSHome.html' %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Css/Unique.css' %}">
+ <!--   <link rel="stylesheet" href="{% static 'Css/Customize.css' %}">-->
+    <script type="text/javascript" src="{% static 'Js/Basic.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/CommonMethod.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/AjaxPost.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'Css/Btns.css' %}">
+    <script type="text/javascript" src="{% static 'Js/DataTable_min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'Js/DataTable_Btns.js' %}"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.2.4/css/buttons.dataTables.min.css">
+    <script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/pdfmake.min.js" ></script>
+    <script type="text/javascript"  src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.24/build/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.4/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.2.1/js/buttons.print.min.js"></script>
+
+    <script type="text/javascript" src="{% static 'Js/MonthlyReport.js' %}"></script>
+</head>
+<style>
+thead{
+     background-color:skyblue;
+     text-align:center;
+     font-weigt:bold;
+    }
+    th{
+     text-align: center;
+    }
+</style>
+<body>
+<div class="Box">
+          <div class="clearfix"></div><br><br>
+    <div class="col-md-12" style="text-align:center"><span id="IndexHead">Monthly Report</span></div>
+        <div class="col-md-12">
+        <table id="tableInvoice" class="table table-bordered no-footer dataTable  table-responsive" >
+            <thead>
+            <tr>
+                <th style="text-align:center">SL No</th>
+                <th style="text-align:center">Invoice Number</th>
+                <th style="text-align:center">Product Name</th>
+                <th style="text-align:center">Product Qty</th>
+                <th style="text-align:center">Product Price</th>
+            </tr>
+            </thead>
+            <tbody id="TbodyInvoice" class="text-center"></tbody>
+        </table>
+    </div>
+    <div class="clearfix"></div><br><br><br><br><br><br>
+</div>
+</body>
+</html>
