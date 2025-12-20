@@ -4,7 +4,6 @@ from django.http import HttpResponse
 import json
 from django.http import JsonResponse
 import numpy as np
-import pypyodbc as odbc
 from functools import reduce
 from .CommonFun import convert,conn,cursor
 

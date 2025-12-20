@@ -4,7 +4,6 @@ from django.http import HttpResponse
 import json
 from django.http import JsonResponse
 import numpy as np
-import pypyodbc as odbc
 from datetime import datetime
 import os
 from django.template.loader import get_template
